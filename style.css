@@ -792,4 +792,36 @@ header .logo img:active {
   transform: scale(0.95);
   filter: brightness(0.9);
 }
+/* Layout normal para desktop */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Layout responsivo para celular */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column; /* empilha verticalmente */
+    align-items: center;    /* centraliza os itens */
+  }
+
+  .text-section {
+    text-align: center;
+    margin-bottom: 20px; /* espaço entre texto e carrossel */
+  }
+
+  .carousel {
+    width: 100%; /* carrossel ocupa toda largura */
+    margin-top: 20px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column; /* botões um em cima do outro */
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+  }
+}
 
