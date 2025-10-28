@@ -617,4 +617,179 @@ footer {
   transform: scale(1.15);
   box-shadow: 0 0 20px rgba(24, 24, 24, 0.6); /* brilho colorido */
 }
+.contato-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px 0;
+}
+
+.caixa-contato,
+.caixa-localizacao {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  padding: 30px;
+  width: 90%;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  resize: none;
+  font-size: 15px;
+}
+
+.btn-whats {
+  background: linear-gradient(90deg, #aaacab, #4e5050);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-whats:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(46, 46, 46, 0.5);
+}
+
+/* 🔹 Deixa o mapa mais proporcional à caixa */
+.caixa-localizacao iframe {
+  width: 100%;
+  height: 100px;
+  border-radius: 10px;
+}
+
+/* 🔹 Responsivo */
+@media (max-width: 768px) {
+  .caixa-contato,
+  .caixa-localizacao {
+    max-width: 90%;
+  }
+}
+.endereco {
+  text-align: center;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mapa-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.mapa-container iframe {
+  width: 90%;           /* deixa com largura agradável dentro da caixa */
+  max-width: 420px;     /* limita o tamanho no desktop */
+  height: 230px;        /* altura equilibrada */
+  border: 0;
+  border-radius: 12px;  /* cantos arredondados */
+}
+/* ==== SEÇÃO SOBRE ==== */
+#sobre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f3f3f3; /* fundo geral cinza claro */
+  padding: 80px 20px;
+}
+
+.sobre-box {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background-color: #ffffff; /* caixa branca */
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15); /* efeito acinzentado */
+  padding: 50px;
+  max-width: 900px;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Pequeno efeito de destaque ao passar o mouse */
+.sobre-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+}
+
+.sobre-imagem {
+  text-align: center;
+}
+
+.sobre-imagem .perfil-foto {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.legenda-foto {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.sobre-texto h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.sobre-texto p {
+  line-height: 1.6;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+/* Responsivo (para celular) */
+@media (max-width: 768px) {
+  .sobre-box {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .sobre-imagem .perfil-foto {
+    width: 180px;
+    height: 180px;
+  }
+}
+/* ==== LOGO DO CABEÇALHO ==== */
+header .logo img {
+  width: 100px; /* ajuste conforme o tamanho desejado */
+  transition: transform 0.3s ease, filter 0.3s ease;
+  cursor: pointer;
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+header .logo img:hover {
+  transform: scale(1.1) rotate(-3deg);
+  filter: brightness(1.2) drop-shadow(0 0 8px rgba(0, 0, 0, 0.719));
+}
+
+/* EFEITO AO CLICAR */
+header .logo img:active {
+  transform: scale(0.95);
+  filter: brightness(0.9);
+}
 

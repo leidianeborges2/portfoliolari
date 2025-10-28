@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📸</text></svg>">
   <link rel="stylesheet" href="style.css">
   <title>Larissa Brizola Fotógrafa</title>
 </head>
@@ -40,7 +41,7 @@
         Capturando momentos únicos e transformando emoções em imagens inesquecíveis.
       </p>
       <div class="botoes">
-        <a href="#portfolio" class="btn">Ver portfólio</a>
+        <a href="#projetos" class="btn">Ver portfólio</a>
         <a href="#contato" class="btn btn-secundario">Agendar ensaio</a>
       </div>
     </div>
@@ -133,34 +134,43 @@
       <p><strong>Celular:</strong> (55) 8458-1748</p>
       <p><strong>E-mail:</strong> laribrizolafotografa@gmail.com</p>
 
-      <form id="whatsappForm" class="form-contato">
-        <input type="text" placeholder="Seu nome" required>
-        <textarea placeholder="Digite sua mensagem" rows="4" required></textarea>
-        <button type="submit" class="btn-whatsapp">Enviar WhatsApp</button>
-      </form>
+      <section class="whatsapp-container">
 
-      <div class="redes-sociais">
-        <a href="https://www.instagram.com/laribrizolafotografa/" target="_blank">
-          <img src="img/unnamed.jpg" alt="Instagram" class="icon">
-        </a>
-      </div>
+        <form id="whatsappForm">
+          <input type="text" id="nome" placeholder="Nome" required>
+          <textarea id="mensagem" placeholder="Digite sua Mensagem" required></textarea>
+
+          <button type="submit" class="btn-whatsapp">Enviar WhatsApp</button>
+        </form>
+
+        <div class="redes-sociais">
+          <a href="https://www.instagram.com/laribrizolafotografa/" target="_blank">
+            <img src="img/unnamed.jpg" alt="Instagram" class="icon">
+          </a>
+        </div>
+      </section>
     </div>
 
-    <div class="endereco">
-      <h2>LOCALIZAÇÃO</h2>
-      <p>Rua Mariz de Barros, 138</p>
-      <p>Palmeira das Missões - RS, 98300-000</p>
+<div class="endereco">
+  <h2>LOCALIZAÇÃO</h2>
+  <p>Rua Mariz de Barros, 138</p>
+  <p>Palmeira das Missões - RS, 98300-000</p>
 
-      <div class="mapa">
-        <iframe 
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2832.843478241032!2d-53.31332172542615!3d-27.897905035085024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94fc8b53edda5313%3A0xfe60dea9d719c404!2sR.%20Mariz%20de%20Barros%20-%20Palmeira%20das%20Miss%C3%B5es%2C%20RS!5e1!3m2!1spt-BR!2sbr!4v1760625048305!5m2!1spt-BR!2sbr"
-          width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
-        </iframe>
-      </div>
+  <div class="mapa-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2832.843478241032!2d-53.31332172542615!3d-27.897905035085024!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94fc8b53edda5313%3A0xfe60dea9d719c404!2sR.%20Mariz%20de%20Barros%20-%20Palmeira%20das%20Miss%C3%B5es%2C%20RS%2C%2098300-000!5e1!3m2!1spt-BR!2sbr!4v1760625048305!5m2!1spt-BR!2sbr"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</div>
+
     </div>
 
   </div>
 </section>
+
 <!-- ===== Rodapé ===== -->
 <footer class="rodape">
   <div class="rodape-container">
@@ -175,6 +185,7 @@
     </div>
   </div>
 </footer>
+
 
 <script>
   // ==== MENU ====
@@ -225,6 +236,28 @@
     if (e.target === lightbox) lightbox.style.display = 'none';
   });
 </script>
+<script>
+  document.getElementById("whatsappForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // Pega os valores do formulário
+    const nome = document.getElementById("nome").value;
+    const mensagem = document.getElementById("mensagem").value;
+
+    // Número do WhatsApp (sem + ou traços)
+    const numero = "555584581748";
+
+    // Monta a mensagem
+    const texto = `Olá, meu nome é ${nome}. ${mensagem}`;
+
+    // Gera o link para o WhatsApp
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+
+    // Abre o WhatsApp
+    window.open(url, "_blank");
+  });
+</script>
+
 
 </body>
 </html>
